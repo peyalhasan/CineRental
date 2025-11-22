@@ -1,7 +1,12 @@
 @import "tailwindcss";
 
 
-.container{
- 
-  
+@theme {
+  --color-primary: #00D991;
+
 }
+.dark {
+  @apply bg-[#171923] text-white
+}
+
+

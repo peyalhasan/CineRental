@@ -3,9 +3,22 @@ import Logo from '../assets/Svgs/logo.svg'
 import Ring from '../assets/Svgs/ring.svg'
 import Moon from '../assets/icons/moon.svg'
 import ShoppingCart from '../assets/Svgs/shopping-cart.svg'
+import Sun from '../assets/icons/sun.svg'
+import CartDetails from '../Cine/CartDetails'
+import { useContext, useState } from 'react';
+import { MovieContext , ThemeContext} from '../Context'
 const Header = () => {
+    const [showCart, setShowCart] = useState(false)
+    function handleCartShow(){
+        setShowCart(true)
+    }
+   const {cartData} =  useContext(MovieContext);
+    const {darkMode, setDarkMode} = useContext(ThemeContext)
     return (
         <header>
+            {
+                showCart && <CartDetails  onClose={()=>setShowCart(false)} />
+            }
             <nav className="container flex items-center justify-between space-x-10 py-6">
                 <a href="index.html">
                     <img src={Logo} width="139" height="26" alt="Logo" />
@@ -19,12 +32,20 @@ const Header = () => {
                     </li>
                     <li>
                         <a className="bg-primary/20 dark:bg-primary/[7%] rounded-lg backdrop-blur-[2px] p-1 inline-block" href="#">
-                            <img src={Moon} width="24" height="24" alt="" />
+                            <img src= {darkMode? Sun : Moon}
+                            onClick={()=> setDarkMode(!darkMode)} width="24" height="24" alt="" />
                         </a>
                     </li>
                     <li>
-                        <a className="bg-primary/20 dark:bg-primary/[7%] rounded-lg backdrop-blur-[2px] p-1 inline-block" href="#">
+                        <a 
+                        onClick={handleCartShow}
+                        className="bg-primary/20 dark:bg-primary/[7%] rounded-lg backdrop-blur-[2px] p-1 inline-block" href="#">
                             <img src={ShoppingCart} width="24" height="24" alt="" />
+                            {
+                                cartData.length > 0 && (
+                                    <span className='rounded-full absolute top-[-12px] left-[28px] bg-[#12CF6F] text-white text-center p-[2px] w-[30px] h-[30px] ' > {cartData.length} </span>
+                                )
+                            }
                         </a>
                     </li>
                 </ul>
