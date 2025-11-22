@@ -8,5 +8,7 @@
 .dark {
   @apply bg-[#171923] text-white
 }
-
+.light{
+  @apply text-black 
+}
 
